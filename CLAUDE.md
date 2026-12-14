@@ -80,3 +80,4 @@ Suggested note format:
 ### 2026-12-14
 - [Copilot] Removed the Windows-specific `org.gradle.java.home` and generated Java 21 daemon-JVM pin that broke Ubuntu GitHub Actions builds because Gradle rejected the unavailable JDK path; Gradle now uses the workflow/IDE `JAVA_HOME` instead.
 - [Copilot] Restored executable permission on `gradlew`.
+- [Copilot] Fixed malformed Gradle default-config expressions in `app/build.gradle.kts` that caused script compilation to fail in GitHub Actions at versionName line 45.
