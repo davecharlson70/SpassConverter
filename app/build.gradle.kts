@@ -22,8 +22,8 @@ android {
         signingConfigs {
             create("release") {
                 storeFile = file(keystoreProperties["RELEASE_STORE_FILE"] as String)
-storeType = "pkcs12"         
-storePassword = keystoreProperties["RELEASE_STORE_PASSWORD"] as String
+                storeType = "pkcs12"
+                storePassword = keystoreProperties["RELEASE_STORE_PASSWORD"] as String
                 keyAlias = keystoreProperties["RELEASE_KEY_ALIAS"] as String
                 keyPassword = keystoreProperties["RELEASE_KEY_PASSWORD"] as String
             }
@@ -40,9 +40,12 @@ storePassword = keystoreProperties["RELEASE_STORE_PASSWORD"] as String
         minSdk = 26
         targetSdk = 36
         versionCode = providers.gradleProperty("APP_VERSION_CODE")
-    .orElse("2").get().toInt()
-versionName = providers.gradleProperty("APP_VERSION_NAME")
-    .orElse("1.0.1").get()"
+            .orElse("2")
+            .get()
+            .toInt()
+        versionName = providers.gradleProperty("APP_VERSION_NAME")
+            .orElse("1.0.1")
+            .get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
