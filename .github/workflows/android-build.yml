@@ -95,10 +95,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           test -n "$KEYSTORE_BASE64"
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.p12"
           {
             echo "sdk.dir=$ANDROID_HOME"
-            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/release.jks"
+            echo "echo "RELEASE_STORE_FILE=$RUNNER_TEMP/release.p12"
             echo "RELEASE_STORE_PASSWORD=$KEYSTORE_PASSWORD"
             echo "RELEASE_KEY_ALIAS=$KEY_ALIAS"
             echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
