@@ -38,8 +38,10 @@ android {
         applicationId = "com.stanley.spassconverter"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = providers.gradleProperty("APP_VERSION_CODE")
+    .orElse("2").get().toInt()
+versionName = providers.gradleProperty("APP_VERSION_NAME")
+    .orElse("1.0.1").get()"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
