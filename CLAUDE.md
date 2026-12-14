@@ -76,3 +76,7 @@ Suggested note format:
 - [Claude] Pushed; Pages live at https://stanley-projects.github.io/SpassConverter/ (HTTP 200 on first poll).
 - [Claude] IndexNow submitted 4 URLs to api.indexnow.org — HTTP 202 Accepted.
 - [Claude] Social preview PNG rendered via headless Edge → C:\Users\HP\Downloads\SpassConverter-social-preview.png (161 KB).
+
+### 2026-12-14
+- [Copilot] Removed the Windows-specific `org.gradle.java.home` and generated Java 21 daemon-JVM pin that broke Ubuntu GitHub Actions builds because Gradle rejected the unavailable JDK path; Gradle now uses the workflow/IDE `JAVA_HOME` instead.
+- [Copilot] Restored executable permission on `gradlew`.
