@@ -1,3 +1,4 @@
+
 name: Android Build and Release
 
 on:
@@ -33,17 +34,15 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools'
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
 
-      - name: Install Android SDK 
-
+      - name: Install Android SDK 36.1
         run: |
           sdkmanager \
             "platform-tools" \
             "platforms;android-36.1" \
-            "build-tools;36.1.0"
+            "build-tools;36.0.0"
 
       - name: Make Gradle executable
         run: chmod +x gradlew
@@ -66,6 +65,7 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
 
@@ -83,7 +83,6 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools'
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
 
@@ -92,7 +91,7 @@ jobs:
           sdkmanager \
             "platform-tools" \
             "platforms;android-36.1" \
-            "build-tools;36.1.0"
+            "build-tools;36.0.0"
 
       - name: Configure release signing
         env:
@@ -101,8 +100,18 @@ jobs:
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          set -e
+
           test -n "$KEYSTORE_BASE64"
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.p12"
+          test -n "$KEYSTORE_PASSWORD"
+          test -n "$KEY_ALIAS"
+          test -n "$KEY_PASSWORD"
+
+          echo "$KEYSTORE_BASE64" | base64 --decode \
+            > "$RUNNER_TEMP/release.p12"
+
+          test -s "$RUNNER_TEMP/release.p12"
+
           {
             echo "sdk.dir=$ANDROID_HOME"
             echo "RELEASE_STORE_FILE=$RUNNER_TEMP/release.p12"
@@ -119,12 +128,17 @@ jobs:
           VERSION: ${{ github.ref_name }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
+          set -e
+
           VERSION="${VERSION#v}"
+
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Invalid version tag"
             exit 1
           fi
+
           VERSION_CODE=$((RUN_NUMBER + 2))
+
           ./gradlew assembleRelease \
             -PAPP_VERSION_CODE="$VERSION_CODE" \
             -PAPP_VERSION_NAME="$VERSION" \
