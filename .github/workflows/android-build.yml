@@ -37,7 +37,8 @@ jobs:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
 
-      - name: Install Android SDK 36.1
+      - name: Install Android SDK 
+
         run: |
           sdkmanager \
             "platform-tools" \
