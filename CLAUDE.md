@@ -76,3 +76,8 @@ Suggested note format:
 - [Claude] Pushed; Pages live at https://stanley-projects.github.io/SpassConverter/ (HTTP 200 on first poll).
 - [Claude] IndexNow submitted 4 URLs to api.indexnow.org — HTTP 202 Accepted.
 - [Claude] Social preview PNG rendered via headless Edge → C:\Users\HP\Downloads\SpassConverter-social-preview.png (161 KB).
+
+### 2026-12-15
+- [Codex] Fixed malformed indentation for both `setup-android` steps in `.github/workflows/android-build.yml`; the workflow could not parse or start jobs.
+- [Codex] Removed the Windows-only `org.gradle.java.home=C:/.../jbr` Gradle override because it invalidated clean Linux/CI builds; JDK selection now comes from the environment or IDE.
+- [Codex] Removed the redundant Foojay toolchain resolver plugin; workflow/local JDK 21 selection is explicit and the plugin could prevent Gradle settings from loading in restricted networks.
